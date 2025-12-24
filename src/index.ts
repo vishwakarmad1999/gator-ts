@@ -1,5 +1,5 @@
-function main() {
-  console.log("Hello, world!");
-}
+import { readConfig, setUser } from "./config.js";
 
-main();
+setUser("divya.vishwakarma");
+const cfg = readConfig();
+console.log(cfg);
