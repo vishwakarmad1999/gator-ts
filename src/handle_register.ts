@@ -7,14 +7,21 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
     throw new Error(message);
   }
 
-  const name = args[0];
-  let user = await getUserByName(name);
-  if (user) {
-    const message = `a user with name(${name}) already exists`;
-    throw new Error(message);
-  }
+  try {
+    const name = args[0];
+    let user = await getUserByName(name);
+    if (user) {
+      const message = `a user with name(${name}) already exists`;
+      throw new Error(message);
+    }
 
-  user = await createUser(name);
-  setUser(user.name);
-  console.log("user created successfully!");
+    user = await createUser(name);
+    setUser(user.name);
+    console.log("user created successfully!");
+  } catch (err) {
+    if (err instanceof Error) {
+      console.log("error: ", err.message);
+      process.exit(1);
+    }
+  }
 }

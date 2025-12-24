@@ -6,12 +6,18 @@ export async function handlerLogin(cmdName: string, ...args: string[]) {
     const message = `${cmdName} expects a single argument`;
     throw new Error(message);
   }
-
-  const name = args[0];
-  const user = await getUserByName(name);
-  if (!user) {
-    throw new Error("user does not exist");
+  try {
+    const name = args[0];
+    const user = await getUserByName(name);
+    if (!user) {
+      throw new Error("user does not exist");
+    }
+    setUser(name);
+    console.log(`user has been set to: ${name}`);
+  } catch (err) {
+    if (err instanceof Error) {
+      console.log("error: ", err.message);
+      process.exit(1);
+    }
   }
-  setUser(name);
-  console.log(`user has been set to: ${name}`);
 }
