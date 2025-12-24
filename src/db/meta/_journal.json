@@ -15,6 +15,13 @@
       "when": 1766590444083,
       "tag": "0001_ancient_zuras",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1766595991521,
+      "tag": "0002_light_vermin",
+      "breakpoints": true
     }
   ]
 }
