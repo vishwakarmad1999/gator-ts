@@ -2,6 +2,7 @@ import { CommandsRegistry, registerCommand, runCommand } from "./commands.js";
 import { handlerLogin } from "./handle_login.js";
 import { handlerRegister } from "./handle_register.js";
 import { handlerReset } from "./handle_reset.js";
+import { handlerUsers } from "./handle_users.js";
 
 async function main() {
   const registry: CommandsRegistry = {};
@@ -9,6 +10,7 @@ async function main() {
   registerCommand(registry, "login", handlerLogin);
   registerCommand(registry, "register", handlerRegister);
   registerCommand(registry, "reset", handlerReset);
+  registerCommand(registry, "users", handlerUsers);
 
   if (process.argv.length < 3) {
     console.log("enter a command name atleast");
