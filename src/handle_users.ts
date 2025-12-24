@@ -19,7 +19,7 @@ export async function handlerUsers(_: string, ...args: string[]) {
     }
   } catch (err) {
     if (err instanceof Error) {
-      console.log("error: ", err.message);
+      console.log("error:", err.message);
       process.exit(1);
     }
   }

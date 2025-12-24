@@ -2,12 +2,11 @@ import { setUser } from "./config";
 import { createUser, getUserByName } from "./db/queries/users";
 
 export async function handlerRegister(cmdName: string, ...args: string[]) {
-  if (args.length === 0) {
-    const message = `${cmdName} expects a single argument`;
-    throw new Error(message);
-  }
-
   try {
+    if (args.length === 0) {
+      const message = `${cmdName} expects a single argument`;
+      throw new Error(message);
+    }
     const name = args[0];
     let user = await getUserByName(name);
     if (user) {
@@ -20,7 +19,7 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
     console.log("user created successfully!");
   } catch (err) {
     if (err instanceof Error) {
-      console.log("error: ", err.message);
+      console.log("error:", err.message);
       process.exit(1);
     }
   }
