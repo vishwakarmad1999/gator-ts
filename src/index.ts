@@ -1,5 +1,16 @@
-import { readConfig, setUser } from "./config.js";
+import { CommandsRegistry, registerCommand, runCommand } from "./commands.js";
+import { handlerLogin } from "./handle_login.js";
 
-setUser("divya.vishwakarma");
-const cfg = readConfig();
-console.log(cfg);
+const registry: CommandsRegistry = {};
+
+registerCommand(registry, "login", handlerLogin);
+
+if (process.argv.length < 3) {
+  console.log("enter a command name atleast");
+  process.exit(1);
+}
+
+const cmd = process.argv[2];
+const args = process.argv.slice(3);
+
+runCommand(registry, cmd, ...args);
