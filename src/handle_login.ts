@@ -1,11 +1,17 @@
 import { setUser } from "./config";
+import { getUserByName } from "./db/queries/users";
 
-export function handlerLogin(_: string, ...args: string[]) {
+export async function handlerLogin(cmdName: string, ...args: string[]) {
   if (args.length === 0) {
-    throw new Error("login expects a single argument");
+    const message = `${cmdName} expects a single argument`;
+    throw new Error(message);
   }
 
-  const username = args[0];
-  setUser(username);
-  console.log(`currentUserName has been set to: ${username}`);
+  const name = args[0];
+  const user = await getUserByName(name);
+  if (!user) {
+    throw new Error("user does not exist");
+  }
+  setUser(name);
+  console.log(`user has been set to: ${name}`);
 }
