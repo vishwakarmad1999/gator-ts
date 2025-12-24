@@ -24,7 +24,16 @@ async function main() {
   const cmd = process.argv[2];
   const args = process.argv.slice(3);
 
-  await runCommand(registry, cmd, ...args);
+  try {
+    await runCommand(registry, cmd, ...args);
+  } catch (err) {
+    if (err instanceof Error) {
+      console.log(`error running "${cmd}" command: ${err.message}`);
+    } else {
+      console.log(`error running "${cmd}" command: ${err}`);
+    }
+    process.exit(1);
+  }
 
   process.exit(0);
 }
