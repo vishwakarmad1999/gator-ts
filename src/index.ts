@@ -8,6 +8,7 @@ import { handlerLogin } from "./handle_login.js";
 import { handlerRegister } from "./handle_register.js";
 import { handlerReset } from "./handle_reset.js";
 import { handlerUsers } from "./handle_users.js";
+import { middlwareLoggedin } from "./middleware.js";
 
 async function main() {
   const registry: CommandsRegistry = {};
@@ -17,10 +18,10 @@ async function main() {
   registerCommand(registry, "reset", handlerReset);
   registerCommand(registry, "users", handlerUsers);
   registerCommand(registry, "agg", handlerAgg);
-  registerCommand(registry, "addfeed", handlerAddfeed);
+  registerCommand(registry, "addfeed", middlwareLoggedin(handlerAddfeed));
   registerCommand(registry, "feeds", handlerFeeds);
-  registerCommand(registry, "follow", handlerFollow);
-  registerCommand(registry, "following", handlerFollowing);
+  registerCommand(registry, "follow", middlwareLoggedin(handlerFollow));
+  registerCommand(registry, "following", middlwareLoggedin(handlerFollowing));
 
   if (process.argv.length < 3) {
     console.log("enter a command name atleast");
