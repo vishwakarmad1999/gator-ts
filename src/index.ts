@@ -7,6 +7,7 @@ import { handlerFollowing } from "./handle_following.js";
 import { handlerLogin } from "./handle_login.js";
 import { handlerRegister } from "./handle_register.js";
 import { handlerReset } from "./handle_reset.js";
+import { handlerUnfollow } from "./handle_unfollow.js";
 import { handlerUsers } from "./handle_users.js";
 import { middlwareLoggedin } from "./middleware.js";
 
@@ -22,6 +23,7 @@ async function main() {
   registerCommand(registry, "feeds", handlerFeeds);
   registerCommand(registry, "follow", middlwareLoggedin(handlerFollow));
   registerCommand(registry, "following", middlwareLoggedin(handlerFollowing));
+  registerCommand(registry, "unfollow", middlwareLoggedin(handlerUnfollow));
 
   if (process.argv.length < 3) {
     console.log("enter a command name atleast");

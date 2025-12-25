@@ -26,3 +26,11 @@ export async function getFeedFollowsForUser(userId: string) {
     .where(eq(users.id, userId));
   return result;
 }
+
+export async function deleteFeedFollow(userId: string, feedId: string) {
+  return await db
+    .delete(feed_follows)
+    .where(
+      and(eq(feed_follows.user_id, userId), eq(feed_follows.feed_id, feedId))
+    );
+}
