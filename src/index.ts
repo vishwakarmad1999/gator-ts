@@ -3,6 +3,7 @@ import { handlerAddfeed } from "./handle_addfeed.js";
 import { handlerAgg } from "./handle_agg.js";
 import { handlerFeeds } from "./handle_feeds.js";
 import { handlerFollow } from "./handle_follow.js";
+import { handlerFollowing } from "./handle_following.js";
 import { handlerLogin } from "./handle_login.js";
 import { handlerRegister } from "./handle_register.js";
 import { handlerReset } from "./handle_reset.js";
@@ -19,6 +20,7 @@ async function main() {
   registerCommand(registry, "addfeed", handlerAddfeed);
   registerCommand(registry, "feeds", handlerFeeds);
   registerCommand(registry, "follow", handlerFollow);
+  registerCommand(registry, "following", handlerFollowing);
 
   if (process.argv.length < 3) {
     console.log("enter a command name atleast");

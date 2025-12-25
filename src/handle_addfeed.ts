@@ -1,4 +1,5 @@
 import { readConfig } from "./config";
+import { createFeedFollow } from "./db/queries/feed_follows";
 import { createFeed } from "./db/queries/feeds";
 import { getUserByName } from "./db/queries/users";
 import { Feed } from "./db/schema";
@@ -19,4 +20,7 @@ export async function handlerAddfeed(cmdName: string, ...args: string[]) {
   const [name, url] = args;
   const feed = await createFeed(user.id, name, url);
   printFeed(feed);
+
+  await createFeedFollow(user.id, feed.id);
+  console.log(`feed follow created for the current user (${user.name})`);
 }
